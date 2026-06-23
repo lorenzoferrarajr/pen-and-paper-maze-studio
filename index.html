@@ -26,17 +26,9 @@
             <label>
               Target
               <select name="pageSize">
-                <optgroup label="Screen">
-                  <option value="screen">Custom screen</option>
-                  <option value="ipad-97">iPad 9.7 / 10.2</option>
-                  <option value="ipad-mini">iPad mini 8.3</option>
-                  <option value="ipad-109">iPad 10.9 / Air 10.9</option>
-                  <option value="ipad-pro-11">iPad Pro 11</option>
-                  <option value="ipad-pro-129">iPad Pro 12.9</option>
-                </optgroup>
                 <optgroup label="Print">
                   <option value="a5">A5</option>
-                  <option value="a4">A4</option>
+                  <option value="a4" selected>A4</option>
                   <option value="letter">Letter</option>
                 </optgroup>
               </select>
@@ -66,16 +58,6 @@
             </label>
           </div>
 
-          <div class="control-grid screen-only">
-            <label>
-              Cell size (px)
-              <input type="number" name="cellSizePx" min="8" max="80" value="20" />
-            </label>
-            <label>
-              Stroke (px)
-              <input type="number" name="strokeWidthPx" min="1" max="8" value="2" />
-            </label>
-          </div>
 
           <div class="control-grid page-only is-hidden">
             <label>

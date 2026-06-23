@@ -2,7 +2,7 @@
 
 ## Summary
 
-Maze Generator is a lightweight browser tool for creating printable and screen-sized maze puzzles with meaningful difficulty variation, deterministic generation behavior, and one-click PNG export. The product should feel fast, approachable, and tactile, like a focused puzzle studio rather than a developer utility.
+Maze Generator is a lightweight browser tool for creating printable maze puzzles with meaningful difficulty variation, deterministic generation behavior, and one-click PNG export. The product should feel fast, approachable, and tactile, like a focused puzzle studio rather than a developer utility.
 
 ## Register
 
@@ -16,7 +16,7 @@ Maze Generator is a lightweight browser tool for creating printable and screen-s
 
 ## Core jobs
 
-- Pick a target surface such as screen, iPad, A5, A4, or Letter
+- Pick a target surface such as A5, A4, or Letter
 - Generate a maze that fits that surface without manual layout work
 - Tune difficulty and maze density with a small set of understandable controls
 - Export a clean PNG that is ready to print or share

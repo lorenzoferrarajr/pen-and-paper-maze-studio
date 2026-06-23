@@ -1,5 +1,5 @@
 const defaults = {
-  pageSize: "screen",
+  pageSize: "a4",
   difficulty: "medium",
   includeCollectibles: false,
   columns: 20,
@@ -16,15 +16,14 @@ const collectibleFrameCount = 10;
 const collectibleSpritePath = "collectibles-sprite.png";
 
 const pageSizes = {
-  "ipad-97": { kind: "screen", label: "iPad 9.7 / 10.2", widthPx: 1536, heightPx: 2048 },
-  "ipad-mini": { kind: "screen", label: "iPad mini 8.3", widthPx: 1488, heightPx: 2266 },
-  "ipad-109": { kind: "screen", label: "iPad 10.9 / Air 10.9", widthPx: 1640, heightPx: 2360 },
-  "ipad-pro-11": { kind: "screen", label: "iPad Pro 11", widthPx: 1668, heightPx: 2388 },
-  "ipad-pro-129": { kind: "screen", label: "iPad Pro 12.9", widthPx: 2048, heightPx: 2732 },
   a5: { kind: "page", label: "A5", widthMm: 148, heightMm: 210, printName: "A5" },
   a4: { kind: "page", label: "A4", widthMm: 210, heightMm: 297, printName: "A4" },
   letter: { kind: "page", label: "Letter", widthMm: 215.9, heightMm: 279.4, printName: "Letter" },
 };
+
+function normalizePageSize(pageSize) {
+  return pageSizes[pageSize] ? pageSize : defaults.pageSize;
+}
 
 function formatTargetDetails(target) {
   if (!target) {
@@ -81,7 +80,6 @@ const mazeMeta = document.querySelector("#mazeMeta");
 const layoutHint = document.querySelector("#layoutHint");
 const printStyle = document.querySelector("#printStyle");
 const manualControls = document.querySelectorAll(".manual-only");
-const screenControls = document.querySelectorAll(".screen-only");
 const pageControls = document.querySelectorAll(".page-only");
 const pageSizeInput = form.elements.pageSize;
 const difficultyInput = form.elements.difficulty;
@@ -799,15 +797,9 @@ function selectMaze(columns, rows, params) {
 
 function syncLayoutControls() {
   const selectedSize = pageSizes[pageSizeInput.value] || null;
-  const isManualScreen = pageSizeInput.value === "screen";
   const isPageMode = selectedSize?.kind === "page";
-  const isPresetScreenMode = selectedSize?.kind === "screen";
 
   for (const group of manualControls) {
-    group.classList.toggle("is-hidden", !isManualScreen);
-  }
-
-  for (const group of screenControls) {
     group.classList.toggle("is-hidden", isPageMode);
   }
 
@@ -817,16 +809,14 @@ function syncLayoutControls() {
 
   layoutHint.textContent = isPageMode
     ? "Print targets fit the maze automatically to the chosen paper size."
-    : isPresetScreenMode
-      ? "Device presets fit the maze automatically to the chosen screen size."
-      : "Custom screen mode uses your row and column values directly.";
+    : "Custom dimensions use your row and column values directly.";
 }
 
 function readParams() {
   const formData = new FormData(form);
 
   return {
-    pageSize: String(formData.get("pageSize") || defaults.pageSize),
+    pageSize: normalizePageSize(String(formData.get("pageSize") || defaults.pageSize)),
     difficulty: String(formData.get("difficulty") || defaults.difficulty),
     columns: clamp(Number(formData.get("columns")) || defaults.columns, 5, 80),
     rows: clamp(Number(formData.get("rows")) || defaults.rows, 5, 80),
@@ -1231,5 +1221,6 @@ form.elements.hideFooter.addEventListener("change", () => {
 });
 
 const didApplyConfigFromUrl = applyConfigFromUrl();
+pageSizeInput.value = normalizePageSize(pageSizeInput.value);
 syncLayoutControls();
 render(didApplyConfigFromUrl ? readParams() : defaults);
