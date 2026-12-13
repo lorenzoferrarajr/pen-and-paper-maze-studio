@@ -3,6 +3,8 @@
 A self-contained static app that generates pen-and-paper style mazes and renders
 them as printable PNG images.
 
+**Live app:** https://lorenzoferrarajr.github.io/pen-and-paper-maze-studio/
+
 ## Features
 
 - Generates a perfect maze using recursive backtracking
